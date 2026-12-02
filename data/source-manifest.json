@@ -10,36 +10,45 @@
     },
     {
       "folder": "mcps",
-      "array": "servers"
+      "array": "servers",
+      "count": 236
     },
     {
       "folder": "loops",
-      "array": "loops"
+      "array": "loops",
+      "count": 103
     },
     {
       "folder": "subagents",
-      "array": "subagents"
+      "array": "subagents",
+      "count": 32
     },
     {
       "folder": "hooks",
-      "array": "hooks"
+      "array": "hooks",
+      "count": 27
     },
     {
       "folder": "plugins",
-      "array": "plugins"
+      "array": "plugins",
+      "count": 63
     },
     {
       "folder": "prompts",
-      "array": "prompts"
+      "array": "prompts",
+      "count": 85
     },
     {
       "folder": "tools",
-      "array": "tools"
+      "array": "tools",
+      "count": 102
     },
     {
       "folder": "mods",
-      "array": "mods"
+      "array": "mods",
+      "count": 1
     }
   ],
-  "note": "Raw upstream catalogue files preserved without field normalization. Counts refer to this pinned source revision; catalogue inclusion is not a security audit or Android compatibility certification."
+  "note": "Raw upstream catalogue files preserved without field normalization. Counts refer to this pinned source revision; catalogue inclusion is not a security audit or Android compatibility certification.",
+  "totalRecords": 762
 }
