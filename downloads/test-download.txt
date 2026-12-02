@@ -1,0 +1,11 @@
+AI Agent Library — ملف تجريبي
+
+هذا الملف أُضيف إلى مستودع المكتبة لاختبار تنزيل الملفات من الموقع.
+
+الموقع:
+https://p-03s.github.io/ai-agent-library/
+
+المستودع:
+https://github.com/p-03s/ai-agent-library
+
+التاريخ: 2026-12-03
