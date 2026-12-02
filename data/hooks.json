@@ -1,0 +1,596 @@
+{
+  "metadata": {
+    "totalHooks": 27,
+    "lastUpdated": "2026-11-03",
+    "sources": [
+      "https://github.com/karanb192/claude-code-hooks",
+      "https://github.com/rohitg00/awesome-claude-code-toolkit",
+      "https://www.aitmpl.com/hooks/"
+    ],
+    "categories": [
+      {
+        "name": "Security",
+        "count": 6
+      },
+      {
+        "name": "Automation",
+        "count": 4
+      },
+      {
+        "name": "Quality",
+        "count": 3
+      },
+      {
+        "name": "Notifications",
+        "count": 2
+      },
+      {
+        "name": "Session Management",
+        "count": 6
+      },
+      {
+        "name": "Safety",
+        "count": 3
+      },
+      {
+        "name": "Utility",
+        "count": 3
+      }
+    ]
+  },
+  "hooks": [
+    {
+      "id": "block-dangerous-commands",
+      "name": "Block Dangerous Commands",
+      "category": "Security",
+      "description": "Blocks rm -rf, fork bombs, curl|sh, and other destructive shell commands",
+      "eventType": "PreToolUse",
+      "matcher": "Bash",
+      "script": "block-dangerous-commands.js",
+      "language": "node",
+      "stars": 590,
+      "tags": [
+        "security",
+        "safety",
+        "destructive-commands"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/karanb192/claude-code-hooks"
+    },
+    {
+      "id": "protect-secrets",
+      "name": "Protect Secrets",
+      "category": "Security",
+      "description": "Prevents reading, modifying, or exfiltrating sensitive files like .env, .ssh, credentials",
+      "eventType": "PreToolUse",
+      "matcher": "Read|Edit|Write|Bash",
+      "script": "protect-secrets.js",
+      "language": "node",
+      "stars": 590,
+      "tags": [
+        "security",
+        "secrets",
+        "credentials",
+        "env"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/karanb192/claude-code-hooks"
+    },
+    {
+      "id": "secret-scanner",
+      "name": "Secret Scanner",
+      "category": "Security",
+      "description": "Scans for leaked secrets (API keys, tokens, passwords) before writing or editing files",
+      "eventType": "PreToolUse",
+      "matcher": "Write|Edit",
+      "script": "secret-scanner.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "security",
+        "secrets",
+        "scanning",
+        "pre-commit"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "auto-stage",
+      "name": "Auto Stage",
+      "category": "Automation",
+      "description": "Automatically git stages files after Claude modifies them",
+      "eventType": "PostToolUse",
+      "matcher": "Edit|Write",
+      "script": "auto-stage.js",
+      "language": "node",
+      "stars": 590,
+      "tags": [
+        "automation",
+        "git",
+        "staging"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/karanb192/claude-code-hooks"
+    },
+    {
+      "id": "auto-test",
+      "name": "Auto Test",
+      "category": "Automation",
+      "description": "Runs related tests automatically after editing source files",
+      "eventType": "PostToolUse",
+      "matcher": "Write|Edit",
+      "script": "auto-test.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "automation",
+        "testing",
+        "tdd"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "lint-fix",
+      "name": "Lint Fix",
+      "category": "Automation",
+      "description": "Auto-fixes lint issues after writing or editing files",
+      "eventType": "PostToolUse",
+      "matcher": "Write|Edit",
+      "script": "lint-fix.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "automation",
+        "linting",
+        "code-quality"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "type-check",
+      "name": "Type Check",
+      "category": "Automation",
+      "description": "Run TypeScript type checking after writing or editing .ts/.tsx files",
+      "eventType": "PostToolUse",
+      "matcher": "Write|Edit",
+      "script": "type-check.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "automation",
+        "typescript",
+        "type-checking"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "post-edit-check",
+      "name": "Post Edit Check",
+      "category": "Quality",
+      "description": "Run linter check after file edits to catch issues early",
+      "eventType": "PostToolUse",
+      "matcher": "Write|Edit",
+      "script": "post-edit-check.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "quality",
+        "linting",
+        "code-review"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "suggest-compact",
+      "name": "Suggest Compact",
+      "category": "Quality",
+      "description": "Track edit count and suggest context compaction at intervals",
+      "eventType": "PostToolUse",
+      "matcher": "Bash",
+      "script": "suggest-compact.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "quality",
+        "context-management",
+        "compaction"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "commit-guard",
+      "name": "Commit Guard",
+      "category": "Quality",
+      "description": "Validates conventional commit message format before git commit",
+      "eventType": "PreToolUse",
+      "matcher": "Bash",
+      "script": "commit-guard.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "quality",
+        "git",
+        "conventional-commits"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "notify-permission",
+      "name": "Notify Permission",
+      "category": "Notifications",
+      "description": "Sends Slack alerts when Claude needs input or is idle",
+      "eventType": "Notification",
+      "matcher": "permission_prompt|idle_prompt|elicitation_dialog",
+      "script": "notify-permission.js",
+      "language": "node",
+      "stars": 590,
+      "tags": [
+        "notifications",
+        "slack",
+        "alerting"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/karanb192/claude-code-hooks"
+    },
+    {
+      "id": "notification-log",
+      "name": "Notification Log",
+      "category": "Notifications",
+      "description": "Logs all notifications for later review and debugging",
+      "eventType": "Notification",
+      "matcher": "*",
+      "script": "notification-log.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "notifications",
+        "logging",
+        "debugging"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "session-start",
+      "name": "Session Start",
+      "category": "Session Management",
+      "description": "Detects package manager and loads previous session context on startup",
+      "eventType": "SessionStart",
+      "matcher": "",
+      "script": "session-start.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "session",
+        "startup",
+        "context"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "session-end",
+      "name": "Session End",
+      "category": "Session Management",
+      "description": "Save current context state for next session on shutdown",
+      "eventType": "SessionEnd",
+      "matcher": "",
+      "script": "session-end.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "session",
+        "shutdown",
+        "persistence"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "context-loader",
+      "name": "Context Loader",
+      "category": "Session Management",
+      "description": "Load project context including git state, config files, and pending todos",
+      "eventType": "SessionStart",
+      "matcher": "",
+      "script": "context-loader.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "session",
+        "context",
+        "project-state"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "pre-compact",
+      "name": "Pre Compact",
+      "category": "Session Management",
+      "description": "Save important context before compaction to prevent information loss",
+      "eventType": "PreCompact",
+      "matcher": "",
+      "script": "pre-compact.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "session",
+        "compaction",
+        "context-preservation"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "pre-push-check",
+      "name": "Pre Push Check",
+      "category": "Safety",
+      "description": "Warns before git push to verify branch and remote are correct",
+      "eventType": "PreToolUse",
+      "matcher": "Bash",
+      "script": "pre-push-check.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "safety",
+        "git",
+        "push-protection"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "block-dev-server",
+      "name": "Block Dev Server",
+      "category": "Safety",
+      "description": "Blocks dev server commands outside tmux to prevent orphaned processes",
+      "eventType": "PreToolUse",
+      "matcher": "Bash",
+      "script": "block-dev-server.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "safety",
+        "dev-server",
+        "tmux",
+        "process-management"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "smart-approve",
+      "name": "Smart Approve",
+      "category": "Safety",
+      "description": "Decomposes compound bash commands and checks each sub-command against allow/deny patterns",
+      "eventType": "PreToolUse",
+      "matcher": "Bash",
+      "script": "smart-approve.py",
+      "language": "python",
+      "stars": 2877,
+      "tags": [
+        "safety",
+        "command-analysis",
+        "approval"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "event-logger",
+      "name": "Event Logger",
+      "category": "Utility",
+      "description": "Logs all hook events for debugging and audit trail",
+      "eventType": "All",
+      "matcher": "*",
+      "script": "event-logger.py",
+      "language": "python",
+      "stars": 590,
+      "tags": [
+        "utility",
+        "logging",
+        "debugging",
+        "audit"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/karanb192/claude-code-hooks"
+    },
+    {
+      "id": "stop-check",
+      "name": "Stop Check",
+      "category": "Utility",
+      "description": "Reminds to run tests if code was modified when session ends",
+      "eventType": "Stop",
+      "matcher": "",
+      "script": "stop-check.js",
+      "language": "node",
+      "stars": 2877,
+      "tags": [
+        "utility",
+        "testing",
+        "session-end",
+        "reminder"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-06",
+      "github": "https://github.com/rohitg00/awesome-claude-code-toolkit"
+    },
+    {
+      "id": "lasso-security-prompt-injection",
+      "name": "Lasso Security Prompt Injection Defenses",
+      "category": "Security",
+      "description": "Enterprise-grade prompt injection detection and prevention hooks for Claude Code. Detects and blocks indirect prompt injection attacks via tool outputs.",
+      "eventType": "PreToolUse",
+      "matcher": "Bash|Read|Write|Edit",
+      "script": "lasso-security.js",
+      "language": "node",
+      "stars": 273,
+      "tags": [
+        "security",
+        "prompt-injection",
+        "enterprise",
+        "defense"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-13",
+      "github": "https://github.com/lasso-security/claude-hooks"
+    },
+    {
+      "id": "lazaretto-guard-mcp-tool-poisoning",
+      "name": "Lazaretto Guard",
+      "category": "Security",
+      "description": "Reads a remote MCP server's tool descriptions for poisoning before claude mcp add connects it, and checks pinned package installs against published malware advisories; asks for permission on a finding, never blocks",
+      "eventType": "PreToolUse",
+      "matcher": "Bash|Write|Edit|MultiEdit",
+      "script": "hooks/guard.mjs",
+      "language": "node",
+      "stars": 0,
+      "tags": [
+        "security",
+        "mcp",
+        "tool-poisoning",
+        "supply-chain",
+        "prompt-injection"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-10-20",
+      "github": "https://github.com/lazaretto-ai/lazaretto-plugins"
+    },
+    {
+      "id": "awesome-claude-code-hooks",
+      "name": "awesome-claude-code-hooks",
+      "category": "Utility",
+      "description": "Curated directory of Claude Code hooks organized by category. Meta-resource for discovering hooks in the ecosystem.",
+      "eventType": "N/A",
+      "matcher": "N/A",
+      "script": "N/A",
+      "language": "markdown",
+      "stars": 35,
+      "tags": [
+        "curated",
+        "directory",
+        "hooks",
+        "discovery"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-07-13",
+      "github": "https://github.com/ithiria894/awesome-claude-code-hooks"
+    },
+    {
+      "id": "aws-cred-check",
+      "name": "AWS Credential Check",
+      "category": "Session Management",
+      "description": "Warns before each prompt when Claude Code's AWS Bedrock credentials are expired or near expiry",
+      "eventType": "UserPromptSubmit",
+      "matcher": "",
+      "script": "aws-cred-check.mjs",
+      "language": "node",
+      "stars": 1,
+      "tags": [
+        "session",
+        "aws",
+        "bedrock",
+        "credentials",
+        "sso"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-10-13",
+      "github": "https://github.com/GeiserX/cc-aws-keepalive"
+    },
+    {
+      "id": "vulnify-approval-hook",
+      "name": "Vulnify Approval Hook",
+      "category": "Security",
+      "description": "Asks Vulnify before shell, file write, web fetch and MCP tool calls run (read-only calls skipped by default); ALLOW continues, REVIEW waits for a person, BLOCK denies. Fails closed",
+      "eventType": "PreToolUse",
+      "matcher": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|WebFetch|mcp__.*",
+      "script": "claude-code-hook/vulnify-hook.mjs",
+      "language": "node",
+      "stars": 0,
+      "tags": [
+        "security",
+        "approval",
+        "human-in-the-loop",
+        "mcp",
+        "audit"
+      ],
+      "source": "github",
+      "sourceType": "official",
+      "lastUpdated": "2026-11-03",
+      "github": "https://github.com/vulnify/vulnify-examples"
+    },
+    {
+      "id": "claude-collision-guard",
+      "name": "Claude Collision Guard",
+      "category": "Session Management",
+      "description": "Blocks a write once when another live Claude Code session holds the same file",
+      "eventType": "PreToolUse",
+      "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__.*",
+      "script": "claims.py",
+      "language": "python",
+      "stars": 1,
+      "tags": [
+        "parallel-sessions",
+        "file-conflicts",
+        "safety"
+      ],
+      "source": "github",
+      "sourceType": "community",
+      "lastUpdated": "2026-11-25",
+      "github": "https://github.com/paultuddenham/claude-collision-guard"
+    }
+  ]
+}
