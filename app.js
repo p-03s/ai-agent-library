@@ -9,7 +9,7 @@ const sections=[
  {key:"tools",label:"Tools",array:"tools"},
  {key:"mods",label:"Mods",array:"mods"}
 ];
-const $=s=>document.querySelector(s);let all=[],active="all";
+const $=s=>document.querySelector(s);let all=[],active="all",page=1;const pageSize=60;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const first=(o,keys)=>{for(const k of keys)if(o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];return ""};
 const label=s=>sections.find(x=>x.key===s)?.label||s;
@@ -28,8 +28,8 @@ function render(){
  const q=$("#search").value.trim().toLowerCase();let list=all.filter(x=>(active==="all"||x._section===active)&&(!q||searchable(x).includes(q)));
  if($("#sort").value==="category")list.sort((a,b)=>(a.category||"").localeCompare(b.category||"")||a._name.localeCompare(b._name));else list.sort((a,b)=>a._name.localeCompare(b._name));
  $("#results-title").textContent=active==="all"?"جميع العناصر":label(active);$("#results-subtitle").textContent=`عرض ${list.length.toLocaleString("en-US")} من ${all.length.toLocaleString("en-US")} عنصر`;
- $("#cards").innerHTML=list.slice(0,500).map((x,i)=>`<article class="item-card"><div class="card-top"><span class="tag">${esc(x._sectionLabel)} · ${esc(x.category||"عام")}</span><span class="card-id">${esc(x.id||"")}</span></div><h3>${esc(x._name)}</h3><p>${esc(x._desc||"لا يوجد وصف في المصدر.")}</p><div class="card-bottom"><span>${esc(x.source||"")}</span><button class="details-btn" data-index="${all.indexOf(x)}">التفاصيل ←</button></div></article>`).join("");
- $("#empty").hidden=list.length!==0;$("#cards").querySelectorAll("[data-index]").forEach(b=>b.addEventListener("click",()=>showDetails(all[Number(b.dataset.index)])));
+ const shown=list.slice(0,page*pageSize);$("#cards").innerHTML=shown.map((x,i)=>`<article class="item-card"><div class="card-top"><span class="tag">${esc(x._sectionLabel)} · ${esc(x.category||"عام")}</span><span class="card-id">${esc(x.id||"")}</span></div><h3>${esc(x._name)}</h3><p>${esc(x._desc||"لا يوجد وصف في المصدر.")}</p><div class="card-bottom"><span>${esc(x.source||"")}</span><button class="details-btn" data-index="${all.indexOf(x)}">التفاصيل ←</button></div></article>`).join("");
+ $("#empty").hidden=list.length!==0;$("#load-more").hidden=shown.length>=list.length;$("#load-more").textContent="عرض المزيد ("+(list.length-shown.length)+")";$("#cards").querySelectorAll("[data-index]").forEach(b=>b.addEventListener("click",()=>showDetails(all[Number(b.dataset.index)])));
 }
 function showDetails(x){
  const fields=[["القسم",x._sectionLabel],["التصنيف",x.category],["المصدر",x.source],["الترخيص",x.license],["التوافق",first(x,["compatibility","platforms","platform"])],["التثبيت",x._install],["النجوم",x.stars],["عمليات التثبيت",x.installs],["الحالة",x.verified===true?"معلّم كمتحقق في المصدر":"" ]].filter(p=>p[1]!==undefined&&p[1]!==null&&p[1]!=="");
@@ -37,6 +37,6 @@ function showDetails(x){
  $("#detail-content").innerHTML=`<span class="tag">${esc(x._sectionLabel)}</span><h2 class="detail-title">${esc(x._name)}</h2><p class="detail-desc">${esc(x._desc||"لا يوجد وصف في المصدر.")}</p><div class="detail-grid">${fields.map(([k,v])=>`<div class="detail-field"><small>${esc(k)}</small><span>${esc(Array.isArray(v)?v.join("، "):v)}</span></div>`).join("")}</div>${Array.isArray(x.tags)?`<p>الوسوم: ${x.tags.map(esc).join(" · ")}</p>`:""}<div class="detail-links">${links.map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join("")}</div>`;
  $("#details").showModal();
 }
-$("#search").addEventListener("input",render);$("#sort").addEventListener("change",render);$("#close-details").addEventListener("click",()=>$("#details").close());$("#details").addEventListener("click",e=>{if(e.target===$("#details"))$("#details").close()});
+$("#load-more").addEventListener("click",()=>{page++;renderPage()});$("#search").addEventListener("input",render);$("#sort").addEventListener("change",render);$("#close-details").addEventListener("click",()=>$("#details").close());$("#details").addEventListener("click",e=>{if(e.target===$("#details"))$("#details").close()});
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 load();
