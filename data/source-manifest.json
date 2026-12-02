@@ -1,0 +1,45 @@
+{
+  "importedAt": "2026-12-02",
+  "upstreamRepository": "https://github.com/michielhdoteth/awesome-ai-agent-tools",
+  "upstreamCommit": "286d6120e540405d0c71b233453b7cd91319ea8c",
+  "sections": [
+    {
+      "folder": "skills",
+      "array": "skills",
+      "count": 113
+    },
+    {
+      "folder": "mcps",
+      "array": "servers"
+    },
+    {
+      "folder": "loops",
+      "array": "loops"
+    },
+    {
+      "folder": "subagents",
+      "array": "subagents"
+    },
+    {
+      "folder": "hooks",
+      "array": "hooks"
+    },
+    {
+      "folder": "plugins",
+      "array": "plugins"
+    },
+    {
+      "folder": "prompts",
+      "array": "prompts"
+    },
+    {
+      "folder": "tools",
+      "array": "tools"
+    },
+    {
+      "folder": "mods",
+      "array": "mods"
+    }
+  ],
+  "note": "Raw upstream catalogue files preserved without field normalization. Counts refer to this pinned source revision; catalogue inclusion is not a security audit or Android compatibility certification."
+}
